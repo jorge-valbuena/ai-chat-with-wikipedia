@@ -19,7 +19,10 @@ Each span contains: model name, prompt, response, token usage, latency, and cont
 
 ## Prerequisites
 
+The shared virtual environment lives in the parent `ai-chat-with-wikipedia/` directory. Install dependencies there:
+
 ```bash
+cd ..
 pip install openai opentelemetry-sdk opentelemetry-instrumentation-openai azure-monitor-opentelemetry-exporter python-dotenv
 ```
 
@@ -27,9 +30,10 @@ pip install openai opentelemetry-sdk opentelemetry-instrumentation-openai azure-
 
 ## Setup
 
-Copy `.env.example` to `.env` and fill in your values:
+The `.env` file lives in the parent `ai-chat-with-wikipedia/` directory (shared across subprojects). Copy `.env.example` to `.env` there and fill in your values:
 
 ```bash
+cd ..
 cp .env.example .env
 ```
 
@@ -45,8 +49,10 @@ cp .env.example .env
 
 ## Run
 
+Run from the `Tracing/` directory using the parent virtual environment's Python:
+
 ```bash
-python trace_test.py
+../.venv/bin/python trace_test.py
 ```
 
 You will see the full span printed to the console, followed by the model response.
